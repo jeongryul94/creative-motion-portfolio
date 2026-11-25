@@ -4,13 +4,13 @@ import { site, nav } from "@/data/site";
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-line py-10">
-      <div className="container-x flex flex-col gap-6 text-sm text-muted md:flex-row md:items-center md:justify-between">
-        <p>© {year} 정률</p>
+    <footer className="border-t border-white/15 bg-[#171c1a] py-8">
+      <div className="container-x flex flex-col gap-6 text-xs text-[#bdc7b2] md:flex-row md:items-center md:justify-between">
+        <p>© {year} JEONG RYUL</p>
         <ul className="flex flex-wrap gap-x-6 gap-y-2">
           {nav.map((n) => (
             <li key={n.href}>
-              <Link href={n.href} className="transition-colors hover:text-fg">
+              <Link href={n.href} className="transition-colors hover:text-[#d1ef78]">
                 {n.label}
               </Link>
             </li>

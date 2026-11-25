@@ -89,6 +89,13 @@ export default async function ProjectPage({ params }: Params) {
           </Reveal>
         </header>
 
+        {project.role && (
+          <dl className="mt-8 grid gap-5 rounded-xl border border-line bg-white/40 p-5 sm:grid-cols-[1fr_2fr] md:p-7">
+            <div><dt className="section-kicker">담당 역할</dt><dd className="mt-2 font-semibold leading-relaxed">{project.role}</dd></div>
+            <div><dt className="section-kicker">작업 개요</dt><dd className="mt-2 text-sm leading-7 text-fg/75">{project.summary}</dd></div>
+          </dl>
+        )}
+
         {/* 2. 대표 영상 · 6. 주요 장면 */}
         <div className="mt-12 md:mt-16">
           <ProjectMedia title={project.title} videoUrl={project.videoUrl} poster={project.thumbnail} scenes={project.scenes}>
@@ -116,7 +123,7 @@ export default async function ProjectPage({ params }: Params) {
 
             {/* 5. 소개 · 기획 의도 */}
             <div className="mt-20 grid gap-10 md:mt-28 lg:grid-cols-12">
-              <h2 className="eyebrow lg:col-span-4">{project.brief ? "기획 의도" : "소개"}</h2>
+              <h2 className="text-xl font-bold tracking-[-0.02em] md:text-2xl lg:col-span-4">{project.brief ? "기획 의도" : "소개"}</h2>
               <div className="space-y-6 text-lg leading-relaxed text-fg/80 md:text-xl lg:col-span-8">
                 <Reveal>
                   <p>{project.description}</p>
@@ -132,7 +139,7 @@ export default async function ProjectPage({ params }: Params) {
             {/* 6. 제작 과정 / 구성 */}
             {project.process && project.process.length > 0 && (
               <div className="mt-20 grid gap-10 md:mt-28 lg:grid-cols-12">
-                <h2 className="eyebrow lg:col-span-4">영상 구성</h2>
+                <h2 className="text-xl font-bold tracking-[-0.02em] md:text-2xl lg:col-span-4">영상 구성</h2>
                 <ol className="grid gap-px overflow-hidden rounded-sm bg-line sm:grid-cols-2 lg:col-span-8">
                   {project.process.map((step, i) => (
                     <Reveal as="li" key={step.title} delay={i * 0.06} className="bg-ink p-6 md:p-7">
@@ -152,7 +159,7 @@ export default async function ProjectPage({ params }: Params) {
         {/* 7. 결과 및 성과 (검증된 데이터가 있을 때만) */}
         {project.outcomes.length > 0 && (
           <section aria-labelledby="outcome-title" className="mt-24 grid gap-10 md:mt-32 lg:grid-cols-12">
-            <h2 id="outcome-title" className="eyebrow lg:col-span-4">
+            <h2 id="outcome-title" className="text-xl font-bold tracking-[-0.02em] md:text-2xl lg:col-span-4">
               결과 및 성과
             </h2>
             <ul className="space-y-4 lg:col-span-8">

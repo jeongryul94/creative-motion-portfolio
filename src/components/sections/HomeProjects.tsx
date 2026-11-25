@@ -1,64 +1,50 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowUpRight, ArrowRight, Check } from "lucide-react";
+import { motion } from "motion/react";
 import { teamProjects } from "@/data/teamProjects";
-import { Reveal, RevealWords } from "@/components/ui/Reveal";
+import { projectHighlights, projectOrder } from "@/data/profile";
 
-/** 홈 화면용 프로젝트 섹션 — 영상 작품 아래에서 팀 프로젝트 · 창업 도전을 함께 보여줍니다. */
+const tabLabels: Record<string, { title: string; type: string }> = {
+  "in2us-inventory-check": { title: "재고실사 검증", type: "TEAM PROJECT" },
+  "smart-attendance-ai": { title: "스마트출결 AI", type: "STARTUP CONCEPT" },
+  "smhrd-dropout-guard": { title: "중도탈락 조기 감지", type: "DATA RESEARCH" },
+};
+
 export function HomeProjects() {
+  const ordered = projectOrder.map((slug) => teamProjects.find((project) => project.slug === slug)!);
+  const [selected, setSelected] = useState(0);
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const project = ordered[selected];
+  const highlight = projectHighlights[project.slug];
+  function navigateTab(event: React.KeyboardEvent, index: number) {
+    let next: number;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") next = (index + 1) % ordered.length;
+    else if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = (index - 1 + ordered.length) % ordered.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = ordered.length - 1;
+    else return;
+    event.preventDefault(); setSelected(next); refs.current[next]?.focus();
+  }
   return (
-    <section id="projects" aria-labelledby="projects-title" className="container-x scroll-mt-20 py-24 md:py-36">
-      <div className="mb-10 flex flex-col gap-8 md:mb-16">
-        <div>
-          <h2 id="projects-title" className="display text-[clamp(2.4rem,6vw,5rem)]">
-            <RevealWords text="프로젝트" />
-          </h2>
+    <section id="projects" className="systems-section" aria-labelledby="projects-title">
+      <div className="container-x">
+        <div className="systems-heading"><div><p className="editorial-index">03 / BEYOND THE FRAME</p><h2 id="projects-title">장면 밖의 문제도,<br />직접 풀어 봤습니다.</h2></div><p>영상에서 쌓은 정보 구성과 전달의 경험.<br />데이터를 검증하고, 업무를 연결하고,<br />하나의 서비스를 기획하는 일로 확장했습니다.</p></div>
+        <div className="systems-layout">
+          <div role="tablist" aria-label="AI 프로젝트 선택" className="system-tabs">
+            {ordered.map((item, index) => <button key={item.slug} id={`project-tab-${index}`} ref={(element) => { refs.current[index] = element; }} role="tab" type="button" aria-selected={selected === index} aria-controls={`project-panel-${index}`} tabIndex={selected === index ? 0 : -1} onClick={() => setSelected(index)} onKeyDown={(event) => navigateTab(event, index)} className="system-tab"><span>0{index + 1} / {tabLabels[item.slug].type}<ArrowUpRight size={14} aria-hidden /></span><strong>{tabLabels[item.slug].title}</strong><small>{item.slug === "in2us-inventory-check" ? "DB 설계 · 업무 규칙 구현" : item.slug === "smart-attendance-ai" ? "서비스 기획 · 피치 데모" : "사용자 조사 · 데이터 수집"}</small></button>)}
+          </div>
+          <div key={project.slug} role="tabpanel" id={`project-panel-${selected}`} aria-labelledby={`project-tab-${selected}`} tabIndex={0} className="system-panel">
+            <motion.div initial={{ opacity: .6, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .25 }}>
+              <article className="system-case"><div className="system-media"><Link href={`/projects/${project.slug}`} aria-label={`${project.title} 상세 보기`} className="system-media-image block"><Image src={project.thumbnail} alt={`${project.title} 프로젝트 화면`} fill sizes="(min-width: 1100px) 35vw, (min-width: 768px) 65vw, 100vw" /></Link><div className="system-media-caption"><strong>{project.team}</strong>{project.period}<br />{project.stack.slice(0,3).join(" / ")}</div></div><div className="system-details"><small>{highlight.label}</small><h3>{project.title}</h3><p>{highlight.description}</p><div className="system-ownership"><span>MY CONTRIBUTION / 직접 맡은 일</span><p>{project.role}</p></div><Link href={`/projects/${project.slug}`}>문제 · 구현 · 개인 기여 확인<ArrowUpRight size={18} aria-hidden /></Link></div></article>
+              <div className="system-result"><div><strong>{highlight.result}</strong><p>{highlight.note}</p></div><Check size={22} className="shrink-0 text-lime" aria-hidden /></div>
+            </motion.div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-end md:justify-between">
-          <p className="max-w-2xl text-lg leading-relaxed text-fg/75">
-            영상 말고 다른 걸 만들어 본 기록이에요. 팀으로 한 데이터 분석이랑 자동화 서비스,
-            그리고 혼자 준비하고 있는 창업 아이템이 있습니다.
-          </p>
-
-        </div>
-      </div>
-
-      <ul className="grid gap-x-6 gap-y-14 md:grid-cols-3 md:gap-x-8">
-        {teamProjects.map((p, i) => (
-          <Reveal as="li" key={p.slug} delay={i * 0.08}>
-            <Link href={`/projects/${p.slug}`} className="group block">
-              <span className="relative block aspect-video overflow-hidden rounded-sm bg-ink-2">
-                <Image
-                  src={p.thumbnail}
-                  alt=""
-                  fill
-                  sizes="(min-width: 768px) 33vw, 100vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-
-              </span>
-              <span className="mt-5 block text-sm font-medium text-lime">{p.stage}</span>
-              <span className="mt-2 block text-[clamp(1.35rem,2vw,1.75rem)] font-bold leading-snug tracking-[-0.03em] underline-offset-4 group-hover:underline">
-                {p.title}
-              </span>
-              <span className="mt-1.5 block leading-relaxed text-fg/70">{p.subtitle}</span>
-              <span className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
-                <span>{p.period}</span>
-                <span>{p.team}</span>
-              </span>
-            </Link>
-          </Reveal>
-        ))}
-      </ul>
-
-      <div className="mt-14 flex justify-center md:mt-20">
-        <Link
-          href="/projects"
-          className="group inline-flex items-center gap-2 border-b border-fg pb-1 text-sm font-semibold"
-        >
-          프로젝트 목록 보기
-          <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45" aria-hidden />
-        </Link>
+        <Link href="/projects" className="systems-all-link">프로젝트 전체 목록<ArrowRight size={17} aria-hidden /></Link>
       </div>
     </section>
   );

@@ -182,3 +182,18 @@ ffmpeg -ss 10 -i input.mov -frames:v 1 -vf scale=1600:-2 -q:v 3 public/media/pos
 - 모바일 메뉴 Esc 닫기, 스크롤 잠금
 
 **반응형** — 360 / 768 / 1024 / 1440px 기준, 가로 스크롤 없음 확인. 터치 기기는 hover에 의존하지 않음.
+
+## 2026-11-25 · Editorial portfolio redesign
+
+The home page uses a charcoal/lime film opening and a light editorial work archive. `src/app/portfolio.css` owns the home-specific layout and responsive behavior; shared page colors remain in `globals.css`. Anton is self-hosted from the existing font package.
+
+- `Hero`: large VIDEO. / & BEYOND. title, film preview, two supporting works, verified career facts.
+- `CareerSnapshot`: chronological company / YouTube / data-and-AI journey with evidence links.
+- `SelectedWorks`: editorial two-column archive, category filters, six curated opening works, expandable full list. Edit `editorialOrder` here to change curation.
+- `ProjectCard`: poster/preview, category, role, and tools; existing exclusive playback and reduced-motion/data-saving behavior are preserved.
+- `HomeProjects`: three selectable AI project cases. Tabs support arrows, Home and End. `projectOrder` and factual highlight notes live in `src/data/profile.ts`.
+- `About`: concise personal introduction with four evidence links instead of repeated generic capability cards.
+- `Contact`: prominent email, career summary and GitHub, with an optional expandable enquiry form.
+- `/profile`: the previously added career summary and print/PDF action remain available.
+
+Work credits follow the user's confirmation of broad production responsibility. Team outputs and personal contributions remain distinct. Trial figures retain their original simulated-data/local-environment qualifications.

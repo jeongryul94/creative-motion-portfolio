@@ -1,153 +1,38 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Minus } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { CATEGORIES, CATEGORY_LABEL, type Category, type Project } from "@/lib/types";
 import { ProjectCard } from "@/components/works/ProjectCard";
-import { RevealWords } from "@/components/ui/Reveal";
 
 type Filter = "All" | Category;
-
-/** 접힌 상태에서 보여줄 작품 수 (대표작 포함) */
-const COLLAPSED_COUNT = 5;
+const COLLAPSED_COUNT = 6;
+const editorialOrder = ["p01", "p03", "p04", "p10", "p06", "p11", "p02", "p05", "p07", "p08", "p09"];
 
 export function SelectedWorks({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<Filter>("All");
   const [expanded, setExpanded] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-
-  const counts = useMemo(() => {
-    const c: Record<string, number> = { All: projects.length };
-    for (const cat of CATEGORIES) c[cat] = projects.filter((p) => p.category === cat).length;
-    return c;
-  }, [projects]);
-
-  const list = useMemo(() => {
-    const filtered = filter === "All" ? projects : projects.filter((p) => p.category === filter);
-    // 대표 작품을 맨 앞에
-    return [...filtered].sort((a, b) => Number(b.featured) - Number(a.featured));
-  }, [filter, projects]);
-
-  const featured = list.find((p) => p.featured);
-  const allRest = list.filter((p) => p !== featured);
-  const limit = COLLAPSED_COUNT - (featured ? 1 : 0);
-  const canCollapse = allRest.length > limit;
-  const rest = expanded || !canCollapse ? allRest : allRest.slice(0, limit);
-  const hiddenCount = allRest.length - rest.length;
-
-  const toggle = () => {
-    if (expanded) sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    setExpanded((v) => !v);
-  };
+  const counts = useMemo(() => Object.fromEntries([ ["All", projects.length], ...CATEGORIES.map((category) => [category, projects.filter((project) => project.category === category).length]) ]), [projects]);
+  const list = useMemo(() => [...projects].filter((project) => filter === "All" || project.category === filter).sort((a, b) => {
+    const rank = (id: string) => editorialOrder.includes(id) ? editorialOrder.indexOf(id) : Number.MAX_SAFE_INTEGER;
+    return rank(a.id) - rank(b.id);
+  }), [projects, filter]);
+  const visible = expanded ? list : list.slice(0, COLLAPSED_COUNT);
+  const canCollapse = list.length > COLLAPSED_COUNT;
 
   return (
-    <section ref={sectionRef} id="work" aria-labelledby="work-title" className="container-x py-24 md:py-36">
-      <div className="mb-10 flex flex-col gap-8 md:mb-16">
-        <div>
-          <h2 id="work-title" className="display text-[clamp(2.4rem,6vw,5rem)]">
-            <RevealWords text="작업" />
-          </h2>
-          <p className="mt-4 max-w-xl text-lg leading-relaxed text-fg/75">
-            회사 다니면서 만든 기업 영상이랑 유튜브 편집, 그리고 요즘 AI로 이것저것 만들어 본 것들이에요. 썸네일에 마우스를 올리면 미리보기가 재생됩니다.
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-center md:justify-between">
-          <div role="group" aria-label="카테고리 필터" className="flex flex-wrap gap-2">
-          {(["All", ...CATEGORIES] as Filter[]).map((f) => {
-            const n = counts[f] ?? 0;
-            const on = filter === f;
-            return (
-              <button
-                key={f}
-                type="button"
-                aria-pressed={on}
-                disabled={n === 0}
-                title={n === 0 ? "작품 준비 중" : undefined}
-                onClick={() => {
-                  setFilter(f);
-                  setExpanded(false);
-                }}
-                className={[
-                  "rounded-full border px-4 py-2 text-sm transition-colors duration-300",
-                  on
-                    ? "border-lime bg-lime text-ink"
-                    : "border-line text-fg/80 hover:border-fg/50 hover:text-fg",
-                  n === 0 ? "cursor-not-allowed opacity-35 hover:border-line" : "",
-                ].join(" ")}
-              >
-                {f === "All" ? "전체" : CATEGORY_LABEL[f]}
-                <span className="ml-1.5 text-xs opacity-60">{n}</span>
-              </button>
-            );
-          })}
-          </div>
-          <p className="text-sm text-muted" aria-hidden>
-            {list.length}편
-          </p>
-        </div>
-      </div>
-
-      <p className="sr-only" aria-live="polite">
-        {filter === "All" ? "전체" : CATEGORY_LABEL[filter]} 작업 {list.length}편
-      </p>
-
-      <motion.div layout className="grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-2 md:gap-x-8 lg:gap-x-10 lg:gap-y-20">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {featured && (
-            <motion.div
-              key={featured.id}
-              layout
-              className="md:col-span-2"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <ProjectCard project={featured} index={0} featured />
-            </motion.div>
-          )}
-          {rest.map((p, i) => (
-            <motion.div
-              key={p.id}
-              layout
-              // 비대칭 그리드: 오른쪽 열을 아래로 내려 리듬을 만듭니다.
-              className={i % 2 === 1 ? "md:mt-28" : ""}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <ProjectCard project={p} index={i + (featured ? 1 : 0)} />
-            </motion.div>
-          ))}
-        </AnimatePresence>
+    <section id="work" ref={sectionRef} aria-labelledby="work-title" className="work-section container-x">
+      <p className="editorial-index mb-7">02 / SELECTED WORK — {projects.length} PROJECTS</p>
+      <div className="work-heading"><h2 id="work-title" className="editorial-title"><span>SELECTED</span><span>WORK.</span><span className="sr-only">영상·모션 작업</span></h2><div className="work-heading-copy"><h3>말보다 먼저,<br />작업으로 소개합니다.</h3><p>브랜드의 비전을 담은 영상, 시선을 붙잡는 모션,<br className="hidden md:block" /> AI와 함께 만든 새로운 장면들.<br />기업 홍보부터 개인 실험까지 직접 만든 작업입니다.</p></div></div>
+      <div className="work-filters" role="group" aria-label="카테고리 필터">{(["All", ...CATEGORIES] as Filter[]).map((category) => <button type="button" key={category} aria-pressed={filter === category} disabled={!counts[category]} onClick={() => { setFilter(category); setExpanded(false); }}>{category === "All" ? "전체" : CATEGORY_LABEL[category]}<span>{counts[category]}</span></button>)}</div>
+      <p className="sr-only" aria-live="polite">{filter === "All" ? "전체" : CATEGORY_LABEL[filter]} 작업 {list.length}편</p>
+      <motion.div layout className="work-grid">
+        <AnimatePresence initial={false} mode="popLayout">{visible.map((project, index) => <motion.div key={project.id} layout initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: .35 }}><ProjectCard project={project} index={index} featured={project.featured} /></motion.div>)}</AnimatePresence>
       </motion.div>
-
-      {canCollapse && (
-        <div className="relative mt-16 flex justify-center md:mt-24">
-          {!expanded && (
-            <div
-              className="pointer-events-none absolute inset-x-0 -top-32 h-32 bg-gradient-to-b from-transparent to-ink"
-              aria-hidden
-            />
-          )}
-          <button
-            type="button"
-            onClick={toggle}
-            aria-expanded={expanded}
-            className="group relative inline-flex items-center gap-3 rounded-full border border-line px-7 py-3.5 text-sm transition-colors duration-300 hover:border-lime hover:text-lime"
-          >
-            {expanded ? "접기" : `${hiddenCount}편 더 보기`}
-            <ChevronDown
-              className={`size-4 transition-transform duration-500 ${expanded ? "rotate-180" : ""}`}
-              aria-hidden
-            />
-          </button>
-        </div>
-      )}
+      {canCollapse && <button type="button" className="archive-toggle" aria-expanded={expanded} onClick={() => { if (expanded) sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); setExpanded(!expanded); }}>{expanded ? "작업 접기" : `전체 ${list.length}편 펼쳐 보기`}<span>{expanded ? "BACK TO SELECTED WORK" : "VIEW THE FULL ARCHIVE"}</span>{expanded ? <Minus size={18} aria-hidden /> : <ArrowDown size={18} aria-hidden />}</button>}
+      <a href="#projects" className="mt-7 inline-flex items-center gap-3 text-xs text-muted">데이터·AI 프로젝트도 살펴보기<ArrowUpRight size={15} aria-hidden /></a>
     </section>
   );
 }

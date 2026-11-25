@@ -6,15 +6,15 @@
  * 실제 정보로 교체한 뒤 sample 값을 false로 바꾸거나 지워 주세요.
  */
 export const site = {
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://creative-motion-portfolio.vercel.app",
   name: "정률 포트폴리오",
   shortName: "정률",
   description:
-    "기업 영상과 유튜브 편집을 해 온 정률의 포트폴리오. 영상 작업과 데이터 분석, AI 자동화 프로젝트를 모았습니다.",
+    "영상 편집 실무 5년의 정률. 기업 홍보·유튜브·모션 작업부터 PostgreSQL 기반 데이터 검증과 AI 업무 자동화까지, 작업과 직접 맡은 역할을 소개합니다.",
   hero: {
-    title: ["Video, motion", "& a bit of code."],
+    title: ["VIDEO.", "& BEYOND."],
     subtitle:
-      "기업 홍보영상 3년, 유튜브 편집 2년을 했어요. 요즘은 데이터 분석이랑 AI 자동화를 배워서 영상 작업에 하나씩 붙여 보는 중입니다.",
+      "기업 홍보영상 3년, 유튜브 편집 2년. 영상으로 메시지를 정리해 온 경험을 바탕으로, 데이터와 AI로 반복 업무를 줄이는 시스템을 만듭니다.",
     video: "/media/videos/showreel.mp4",
     videoMobile: "/media/videos/showreel-720.mp4",
     poster: "/media/posters/showreel.jpg",
@@ -23,7 +23,7 @@ export const site = {
     email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "jeongryul94@gmail.com",
     emailIsSample: false,
     links: [
-      { label: "GitHub", href: process.env.NEXT_PUBLIC_GITHUB_URL ?? "" },
+      { label: "GitHub", href: process.env.NEXT_PUBLIC_GITHUB_URL ?? "https://github.com/jeongryul94" },
       { label: "YouTube", href: process.env.NEXT_PUBLIC_YOUTUBE_URL ?? "" },
       { label: "Instagram", href: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "" },
     ],
@@ -31,16 +31,16 @@ export const site = {
 } as const;
 
 export const nav = [
-  { label: "작업", href: "/#work" },
-  { label: "프로젝트", href: "/#projects" },
-  { label: "소개", href: "/#about" },
-  { label: "할 수 있는 일", href: "/#expertise" },
+  { label: "한눈에 보기", href: "/#overview" },
+  { label: "영상·모션", href: "/#work" },
+  { label: "AI·자동화", href: "/#projects" },
+  { label: "경력·역량", href: "/#about" },
   { label: "연락", href: "/#contact" },
 ] as const;
 
 export const about = {
   name: { value: "정률", sample: false },
-  headline: "영상 편집으로 5년,\n지금은 거기에 데이터랑 자동화를 얹는 중이에요.",
+  headline: "메시지를 정리하는 편집자에서,\n일의 흐름을 설계하는 제작자로.",
   /** 사실만 적은 초안입니다. 본인 말투로 다듬어 주세요. */
   intro: [
     "(주)머니업에서 3년 동안 기업 홍보영상을 만들었고, 그다음 2년은 구독자 20만 명 정도 되는 유튜브 채널에서 편집을 맡았어요.",

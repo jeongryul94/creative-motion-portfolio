@@ -5,7 +5,9 @@ import { Footer } from "@/components/layout/Footer";
 import { site } from "@/data/site";
 // 폰트는 npm 패키지로 자체 호스팅합니다 (외부 CDN 요청 없음).
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+import "@fontsource/anton/latin-400.css";
 import "./globals.css";
+import "./portfolio.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f1ea",
+  themeColor: "#171c1a",
   width: "device-width",
   initialScale: 1,
 };

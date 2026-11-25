@@ -3,11 +3,11 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
-import { Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { site } from "@/data/site";
+import { profileFacts } from "@/data/profile";
 import { prefersReducedMotion, prefersSaveData } from "@/components/video/playback";
-
-const ease = [0.16, 1, 0.3, 1] as const;
+import { Spotlight } from "@/components/ui/spotlight";
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -17,168 +17,69 @@ export function Hero() {
   const [muted, setMuted] = useState(true);
   const userPaused = useRef(false);
 
-
-  // 화면 크기에 맞는 해상도 선택 + 자동재생 (모션 감소·데이터 절약 시 자동재생 안 함)
   useEffect(() => {
-    const v = videoRef.current;
-    if (!v) return;
-    const wide = window.matchMedia("(min-width: 768px)").matches;
-    v.src = wide ? site.hero.video : site.hero.videoMobile;
-    if (prefersReducedMotion() || prefersSaveData()) {
-      userPaused.current = true;
-      return;
-    }
-    v.play().catch(() => setPlaying(false)); // 자동재생 차단 → 포스터 + 재생 버튼
+    const video = videoRef.current;
+    if (!video) return;
+    video.src = window.matchMedia("(min-width: 768px)").matches ? site.hero.video : site.hero.videoMobile;
+    if (prefersReducedMotion() || prefersSaveData()) { userPaused.current = true; return; }
+    video.play().catch(() => setPlaying(false));
   }, []);
-
-  // 히어로가 화면 밖으로 나가면 일시정지
   useEffect(() => {
-    const el = sectionRef.current;
-    const v = videoRef.current;
-    if (!el || !v) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          if (!userPaused.current) v.play().catch(() => {});
-        } else v.pause();
-      },
-      { threshold: 0.15 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    const section = sectionRef.current;
+    const video = videoRef.current;
+    if (!section || !video) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !userPaused.current) video.play().catch(() => {});
+      else if (!entry.isIntersecting) video.pause();
+    }, { threshold: 0.15 });
+    observer.observe(section);
+    return () => observer.disconnect();
   }, []);
-
   function togglePlay() {
-    const v = videoRef.current;
-    if (!v) return;
-    if (v.paused) {
-      userPaused.current = false;
-      v.play().catch(() => {});
-    } else {
-      userPaused.current = true;
-      v.pause();
-    }
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) { userPaused.current = false; video.play().catch(() => {}); }
+    else { userPaused.current = true; video.pause(); }
   }
-
   function toggleSound() {
-    const v = videoRef.current;
-    if (!v) return;
-    v.muted = !v.muted;
-    setMuted(v.muted);
-    if (!v.muted && v.paused) {
-      userPaused.current = false;
-      v.play().catch(() => {});
-    }
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setMuted(video.muted);
   }
-
 
   return (
-    <section
-      ref={sectionRef}
-      aria-label="쇼릴"
-      className="relative isolate flex h-[92svh] min-h-[560px] w-full flex-col justify-end overflow-hidden bg-[#111] text-white"
-    >
-      {/* 포스터: LCP 이미지 / 영상 재생 불가 시 대체 */}
-      <Image
-        src={site.hero.poster}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="-z-20 object-cover"
-      />
-      <video
-        ref={videoRef}
-        className={`absolute inset-0 -z-10 size-full object-cover transition-opacity duration-1000 ${
-          ready ? "opacity-100" : "opacity-0"
-        }`}
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster={site.hero.poster}
-        aria-hidden
-        onPlaying={() => {
-          setReady(true);
-          setPlaying(true);
-        }}
-        onPause={() => setPlaying(false)}
-      />
-      {/* 가독성용 그라디언트 */}
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.35)_0%,rgba(0,0,0,0)_35%,rgba(0,0,0,.65)_100%)]" />
-
-      <div className="container-x pb-24 md:pb-28">
-        <motion.p
-          className="mb-4 text-sm text-white/75 md:text-base"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2, duration: 1 }}
-        >
-          정률 · 영상 편집자
-        </motion.p>
-
-        <motion.h1 className="display text-[clamp(2.8rem,8vw,7.5rem)]">
-          {site.hero.title.map((line, i) => (
-            <span key={line} className="block overflow-hidden">
-              <motion.span
-                className="block"
-                initial={{ y: "102%" }}
-                animate={{ y: 0 }}
-                transition={{ delay: 0.25 + i * 0.12, duration: 1.1, ease }}
-              >
-                {line}
-              </motion.span>
-            </span>
-          ))}
-        </motion.h1>
-
-        <div className="mt-6 flex flex-col gap-6 md:mt-8 md:flex-row md:items-end md:justify-between">
-          <motion.p
-            className="max-w-xl text-base leading-relaxed text-white/85 md:text-lg"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 0.9, ease }}
-          >
-            {site.hero.subtitle}
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.85, duration: 0.9, ease }}
-          >
-            <a
-              href="#work"
-              className="inline-flex items-center gap-2 border-b border-white/70 pb-1 text-sm font-semibold text-white transition-colors hover:border-white"
-            >
-              작업 보러 가기 ↓
-            </a>
+    <section ref={sectionRef} className="portfolio-hero" aria-labelledby="hero-title">
+      <div className="container-x">
+        <div className="hero-topline"><span><i aria-hidden />JEONG RYUL — CREATIVE PORTFOLIO</span><span>VIDEO / MOTION / AUTOMATION</span></div>
+        <div className="hero-composition">
+          <div className="hero-editorial">
+            <Spotlight size={420} />
+            <p className="hero-intro">영상 제작자 정률입니다.</p>
+            <motion.h1 id="hero-title" className="hero-wordmark" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }}>
+              {site.hero.title.map((line) => <span key={line}>{line}</span>)}
+            </motion.h1>
+            <div className="hero-statement"><span className="hero-statement-mark" aria-hidden>↳</span><div><p>영상 제작 5년.<br />데이터와 AI로 넓힌 제작의 경험.</p><span>기업 홍보·유튜브 편집부터<br />재고 검증 자동화와 서비스 기획까지.</span></div></div>
+            <div className="hero-actions"><a href="#work" className="hero-primary">대표 작업 보기<ArrowDown size={18} aria-hidden /></a><a href="/profile" className="hero-secondary">경력·역할 요약<ArrowUpRight size={17} aria-hidden /></a></div>
+          </div>
+          <motion.div className="hero-visual" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.15 }}>
+            <div className="hero-film">
+              <Image src={site.hero.poster} alt="솔라시도 브랜드 필름의 항공 장면" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <video ref={videoRef} className={`hero-film-video ${ready ? "is-ready" : ""}`} muted loop playsInline preload="metadata" poster={site.hero.poster} aria-hidden onPlaying={() => { setReady(true); setPlaying(true); }} onPause={() => setPlaying(false)} />
+              <div className="hero-film-shade" />
+              <span className="film-corner film-corner-tl" aria-hidden /><span className="film-corner film-corner-br" aria-hidden />
+              <div className="hero-film-top"><span>SELECTED FRAMES / 01</span><span>정률 · 영상 작업</span></div>
+              <div className="hero-film-bottom"><a href="/works/solaseado-city-of-sun"><small>BRAND FILM</small><strong>태양이 만드는 도시,<br />솔라시도.</strong><span>제작 전반 담당<ArrowUpRight size={16} aria-hidden /></span></a><div className="hero-controls"><button type="button" onClick={togglePlay} aria-label={playing ? "쇼릴 일시정지" : "쇼릴 재생"}>{playing ? <Pause size={15} /> : <Play size={15} />}</button><button type="button" onClick={toggleSound} aria-pressed={!muted} aria-label={muted ? "쇼릴 소리 켜기" : "쇼릴 소리 끄기"}>{muted ? <VolumeX size={15} /> : <Volume2 size={15} />}</button></div></div>
+            </div>
+            <div className="hero-contact-sheet">
+              <a href="/works/judang-bichaek-tvc"><Image src="/media/posters/judang-bichaek-tvc.jpg" alt="주당비책 TV 광고" fill sizes="20vw" className="object-cover" /><span>02 / COMMERCIAL<ArrowUpRight size={14} aria-hidden /></span></a>
+              <a href="/works/greyhaven-battle-royale"><Image src="/media/posters/greyhaven-battle-royale.jpg" alt="GREYHAVEN AI 협업 게임" fill sizes="20vw" className="object-cover" /><span>03 / AI & 3D<ArrowUpRight size={14} aria-hidden /></span></a>
+              <a href="#projects" className="hero-system-link"><span>FROM FILM<br />TO SYSTEM.</span><ArrowDown size={26} aria-hidden /><small>AI 프로젝트 보기</small></a>
+            </div>
           </motion.div>
         </div>
       </div>
-
-      {/* 영상 컨트롤 */}
-      <div className="container-x absolute inset-x-0 bottom-0 flex h-16 items-center justify-end md:h-20">
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={togglePlay}
-            className="grid size-10 place-items-center rounded-full border border-white/30 bg-black/20 transition-colors hover:bg-black/40"
-            aria-label={playing ? "쇼릴 일시정지" : "쇼릴 재생"}
-          >
-            {playing ? <Pause className="size-4" /> : <Play className="size-4" />}
-          </button>
-          <button
-            type="button"
-            onClick={toggleSound}
-            className="flex h-10 items-center gap-2 rounded-full border border-white/30 bg-black/20 px-4 text-xs transition-colors hover:bg-black/40"
-            aria-pressed={!muted}
-            aria-label={muted ? "쇼릴 소리 켜기" : "쇼릴 소리 끄기"}
-          >
-            {muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
-            <span className="hidden sm:inline">{muted ? "소리 켜기" : "소리 끄기"}</span>
-          </button>
-        </div>
-      </div>
+      <div className="hero-facts"><dl className="container-x">{profileFacts.map((fact, index) => <div key={fact.label}><dt><span>0{index + 1}</span>{fact.label}</dt><dd className="fact-value">{fact.value}</dd><dd className="fact-description">{fact.detail}</dd></div>)}</dl></div>
     </section>
   );
 }

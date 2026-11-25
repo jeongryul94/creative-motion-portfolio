@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowUpRight, FileText, Link2, PlayCircle, ShieldCheck } fro
 import { getTeamProject, teamProjects } from "@/data/teamProjects";
 import { ProjectMedia } from "@/components/video/ProjectMedia";
 import { Reveal } from "@/components/ui/Reveal";
+import { CaseStudySummary } from "@/components/projects/CaseStudySummary";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -144,6 +145,8 @@ export default async function TeamProjectPage({ params }: Params) {
             <p className="text-lg leading-relaxed text-fg/75">{p.summary}</p>
           </Reveal>
         </header>
+
+        <CaseStudySummary project={p} />
 
         <div className="mt-12 md:mt-16">
           {p.video ? (

@@ -5,7 +5,7 @@ import { ArrowRight, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "success" } | { kind: "error"; message: string };
 
-const types = ["기업 홍보영상", "광고 · 브랜드", "유튜브 콘텐츠", "교육 콘텐츠", "모션그래픽", "3D · AI", "기타"];
+const types = ["채용 제안", "기업 홍보영상", "광고 · 브랜드", "유튜브 콘텐츠", "교육 콘텐츠", "모션그래픽", "데이터 · AI 자동화", "3D · AI", "기타"];
 
 export function ContactForm({ email }: { email: string }) {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -34,6 +34,22 @@ export function ContactForm({ email }: { email: string }) {
         body: JSON.stringify(data),
       });
       const json = (await res.json().catch(() => ({}))) as { error?: string };
+      // 문의 폼 웹훅이 아직 연결되지 않았으면, 적은 내용 그대로 메일 앱을 엽니다.
+      if (res.status === 503) {
+        const subject = `[포트폴리오 문의] ${data.type || "일반"} · ${data.name}`;
+        const body = [
+          `이름: ${data.name}`,
+          `이메일: ${data.email}`,
+          data.company ? `소속: ${data.company}` : "",
+          "",
+          data.message,
+        ]
+          .filter((l) => l !== "")
+          .join("\n");
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        setStatus({ kind: "idle" });
+        return;
+      }
       if (!res.ok) throw new Error(json.error ?? "전송에 실패했습니다.");
       setStatus({ kind: "success" });
       form.reset();
@@ -107,7 +123,7 @@ export function ContactForm({ email }: { email: string }) {
           id="cf-message"
           name="message"
           rows={5}
-          placeholder="프로젝트 목적, 일정, 예산 범위 등을 알려주세요."
+          placeholder="채용 포지션이나 협업 내용, 일정 등을 알려주세요."
           className={`${field} resize-y`}
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? "cf-message-err" : undefined}

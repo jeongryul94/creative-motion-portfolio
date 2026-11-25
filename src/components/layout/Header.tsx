@@ -9,20 +9,15 @@ import { nav, site } from "@/data/site";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
-  const lastY = useRef(0);
   const pathname = usePathname();
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-  // 스크롤에 따라 배경을 채우고, 아래로 빠르게 내릴 때는 헤더를 숨깁니다.
+  // 첫 화면의 다크 헤더를 스크롤 후 밝은 고정 메뉴로 전환합니다.
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
-      setHidden(y > 400 && y > lastY.current + 4);
-      if (y < lastY.current - 4) setHidden(false);
-      lastY.current = y;
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -49,30 +44,34 @@ export function Header() {
   }, [open]);
 
   const solid = scrolled || open;
+  const dark = pathname === "/" && !solid;
 
   return (
     <header
       className={[
         "fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-500 ease-out",
-        hidden && !open ? "-translate-y-full" : "translate-y-0",
-        solid ? "border-b border-line/80 bg-ink/85 text-fg backdrop-blur-xl" : "border-b border-transparent",
-        // 홈 첫 화면은 영상 위라서 흰 글씨
-        !solid && pathname === "/" ? "text-white" : "text-fg",
+        "translate-y-0",
+        dark ? "border-b border-white/15 bg-[#171c1a] text-[#f3f4ed]" : "border-b border-line/80 bg-ink/95 text-fg backdrop-blur-xl",
       ].join(" ")}
     >
       <div className="container-x flex h-16 items-center justify-between md:h-[4.5rem]">
-        <Link href="/" className="flex items-baseline gap-2" aria-label={`${site.name} 홈`}>
-          <span className="text-lg font-extrabold tracking-[-0.04em]">정률</span>
-          <span className="hidden text-sm text-current opacity-60 sm:inline">영상 · 모션 · 자동화</span>
+        <Link href="/" className="group flex items-center gap-2.5" aria-label={`${site.name} 홈`}>
+          <span
+            aria-hidden
+            className={`grid size-9 place-items-center text-[15px] font-black leading-none tracking-[-0.06em] transition-transform duration-300 group-hover:-rotate-6 ${dark ? "bg-[#d1ef78] text-[#171c1a]" : "bg-[#263724] text-white"}`}
+          >
+            JR
+          </span>
+          <span className="text-[17px] font-semibold tracking-[-0.02em]">정률<span className="ml-2 text-[10px] font-normal tracking-[.08em] opacity-60">CREATIVE PORTFOLIO</span></span>
         </Link>
 
-        <nav aria-label="주 메뉴" className="hidden md:block">
-          <ul className="flex items-center gap-8">
+        <nav aria-label="주 메뉴" className="hidden lg:block">
+          <ul className="flex items-center gap-6">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="group relative py-2 text-[15px] opacity-80 transition-opacity hover:opacity-100"
+                  className="group relative py-2 text-[14px] opacity-80 transition-opacity hover:opacity-100"
                 >
                   {item.label}
                   <span className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-lime transition-transform duration-500 ease-out group-hover:scale-x-100" />
@@ -82,7 +81,7 @@ export function Header() {
             <li>
               <Link
                 href="/#contact"
-                className="rounded-full bg-lime px-4 py-2 text-sm font-semibold text-ink transition-opacity hover:opacity-85"
+                className={`inline-flex items-center px-4 py-2 text-xs font-semibold transition-opacity hover:opacity-85 ${dark ? "bg-[#d1ef78] text-[#171c1a]" : "bg-[#263724] text-white"}`}
               >
                 연락하기
               </Link>
@@ -93,7 +92,7 @@ export function Header() {
         <button
           ref={toggleRef}
           type="button"
-          className="-mr-2 grid size-11 place-items-center md:hidden"
+          className="-mr-2 grid size-11 place-items-center lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "메뉴 닫기" : "메뉴 열기"}
@@ -108,7 +107,7 @@ export function Header() {
           <motion.nav
             id="mobile-menu"
             aria-label="모바일 메뉴"
-            className="fixed inset-x-0 top-16 h-[calc(100dvh-4rem)] bg-ink md:hidden"
+            className="fixed inset-x-0 top-16 h-[calc(100dvh-4rem)] bg-ink md:top-[4.5rem] md:h-[calc(100dvh-4.5rem)] lg:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

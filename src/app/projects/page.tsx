@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { teamProjects } from "@/data/teamProjects";
+import { projectOrder } from "@/data/profile";
 import { Reveal, RevealWords } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
@@ -18,12 +19,12 @@ export default function ProjectsPage() {
         <RevealWords text="프로젝트" />
       </h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-fg/75">
-        영상 말고 다른 걸 만들어 본 기록입니다. 각 프로젝트마다 무엇이 문제였고,
-        어떻게 풀었고, 그중 제가 직접 한 일이 무엇인지 나눠서 적었어요.
+        데이터 검증과 업무 자동화, 그리고 서비스 기획. 각 프로젝트의 문제와 해결 방법,
+        제가 직접 구현한 부분과 팀의 협업 결과를 정리했습니다.
       </p>
 
       <ol className="mt-16 border-t border-line md:mt-24">
-        {teamProjects.map((p, i) => (
+        {[...teamProjects].sort((a, b) => projectOrder.indexOf(a.slug) - projectOrder.indexOf(b.slug)).map((p, i) => (
           <Reveal as="li" key={p.slug} delay={i * 0.06} className="border-b border-line">
             <Link
               href={`/projects/${p.slug}`}

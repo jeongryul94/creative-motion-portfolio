@@ -3,13 +3,13 @@
 /* ── Design tokens ─────────────────────────────────────────── */
 @theme {
   /* 종이 느낌의 밝은 배경 + 먹색 글씨 + 포인트 색 하나 */
-  --color-ink: #f4f1ea;
-  --color-ink-2: #ebe7dd;
-  --color-ink-3: #e0dbcd;
-  --color-line: #d5cfc1;
-  --color-fg: #1b1a17;
-  --color-muted: #6e695f;
-  --color-lime: #c8432a;
+  --color-ink: #f6f7f0;
+  --color-ink-2: #e9eddf;
+  --color-ink-3: #dde4d1;
+  --color-line: #d2d9c7;
+  --color-fg: #1d281c;
+  --color-muted: #626f59;
+  --color-lime: #466333;
 
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
     "Noto Sans KR", system-ui, sans-serif;
@@ -72,6 +72,28 @@
     font-weight: 500;
     color: var(--color-muted);
   }
+  .section-kicker {
+    font-size: 0.6875rem;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    color: var(--color-lime);
+  }
+  .pill-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 200ms, border-color 200ms;
+  }
+  .pill-link:hover { border-color: var(--color-lime); }
+  .pill-link-primary { background: var(--color-fg); border-color: var(--color-fg); color: var(--color-ink); }
+  .pill-link-primary:hover { background: var(--color-lime); }
   .display {
     font-family: var(--font-display);
     font-weight: 800;
@@ -106,6 +128,17 @@
 }
 .animate-marquee {
   animation: marquee 40s linear infinite;
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: white; color: #171717; }
+  body > a, body > header, body > footer { display: none !important; }
+  .profile-sheet { max-width: none; padding: 0; font-size: 10pt; }
+  .profile-sheet h1 { font-size: 26pt; }
+  .profile-sheet section { margin-top: 1rem; }
+  .profile-sheet a { color: inherit; }
+  .profile-sheet p, .profile-sheet li, .profile-sheet dd, .profile-sheet dt { line-height: 1.6; }
 }
 
 @media (prefers-reduced-motion: reduce) {

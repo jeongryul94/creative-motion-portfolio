@@ -18,6 +18,7 @@ export const projects: Project[] = [
     title: "태양이 만드는 도시, 솔라시도",
     summary: "친환경 에너지 도시 솔라시도의 비전을 담은 브랜드 필름",
     category: "Commercial",
+    role: "영상 제작 전반",
     featured: true,
     // year: TODO,
     // client: "TODO",
@@ -49,6 +50,7 @@ export const projects: Project[] = [
     title: "우리는 왜 솔라시도에 주목해야 할까",
     summary: "ESG·RE100 시대, 솔라시도에 주목해야 할 이유를 담은 기업 홍보영상",
     category: "Commercial",
+    role: "영상 제작 전반",
     featured: false,
     description:
       "RE100과 ESG 관련 뉴스 헤드라인으로 시대적 배경을 제시하고, 토지 이용 계획도와 라이프스타일 컨셉 다이어그램, 스마트시티·투자협약 소식, 골프 앤 빌리지와 RE100 산업단지 계획을 차례로 보여주며 솔라시도에 주목해야 하는 이유를 풀어낸 약 4분 분량의 설명형 홍보영상입니다.",
@@ -77,6 +79,7 @@ export const projects: Project[] = [
     title: "주당비책 TV 광고",
     summary: "흩어진 글자가 제품명으로 완성되는 숙취해소제 30초 TV 광고",
     category: "Commercial",
+    role: "영상 제작 전반",
     featured: false,
     description:
       "사무실에서 오가는 대화 속에 제품명을 한 글자씩 흩어 놓는 키네틱 타이포그래피로 호기심을 만들고, 제품 패키지 숏과 회식 장면으로 사용 상황을 자연스럽게 연결한 30초 실사 광고입니다.",
@@ -104,6 +107,7 @@ export const projects: Project[] = [
     title: "PERFECT FIT 앱 광고",
     summary: "AI 맞춤형 속옷 추천 앱의 기능을 16초에 담은 모션그래픽 광고",
     category: "Motion",
+    role: "영상 제작 전반",
     featured: false,
     description:
       "스마트폰 목업 위에서 앱 화면이 전환되는 UI 모션으로 '10초 핏파인더', 타입별 추천, 홈웨어·레깅스·월경용품까지 확장된 추천 기능을 빠른 호흡으로 소개하고, 앱 아이콘과 다운로드 CTA로 마무리한 16초 앱 프로모션 영상입니다.",
@@ -131,6 +135,7 @@ export const projects: Project[] = [
     title: "대통령 영어 스피치대회 홍보영상",
     summary: "강렬한 타이포그래피로 참가를 독려하는 대회 홍보 모션그래픽",
     category: "Motion",
+    role: "영상 제작 전반",
     year: 2021, // 영상 속 대회일시(2021.06.19) 기준. 실제 제작 연도와 다르면 수정하세요.
     featured: false,
     description:
