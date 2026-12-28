@@ -8,7 +8,7 @@ import { ProjectCard } from "@/components/works/ProjectCard";
 
 type Filter = "All" | Category;
 const COLLAPSED_COUNT = 6;
-const editorialOrder = ["p01", "p03", "p04", "p10", "p06", "p11", "p02", "p05", "p07", "p08", "p09"];
+const editorialOrder = ["p01", "p12", "p03", "p14", "p13", "p15", "p16", "p04", "p10", "p17", "p06", "p11", "p02", "p05", "p07", "p08", "p09"];
 
 export function SelectedWorks({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<Filter>("All");

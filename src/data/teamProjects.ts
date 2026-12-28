@@ -136,8 +136,8 @@ export const teamProjects: TeamProject[] = [
     role: "사업 기획 · AI 사업계획서 프롬프트 설계 · 피치 데모 페이지 · 보강 영상 모션 제작",
     thumbnail: m("smart-attendance-ai", "poster.jpg"),
     video: {
-      src: m("smart-attendance-ai", "video.mp4"),
-      label: "결석 보강 콘텐츠 모션 샘플",
+      src: "https://www.youtube.com/watch?v=7WYBdznUYEk",
+      label: "서비스 소개 영상 (1분 6초)",
     },
     problem: [
       "국비 훈련 제도는 정확한 출결 · 서류 데이터를 전제로 설계돼 있지만, 대리출석 같은 부정훈련 사각지대가 남아 있습니다.",
@@ -258,6 +258,7 @@ export const teamProjects: TeamProject[] = [
     resources: [
       { kind: "pdf", label: "사업 요약 피치 슬라이드", href: m("smart-attendance-ai", "smart-attendance-pitch-summary-v2.pdf"), note: "PDF · 6장" },
       { kind: "pdf", label: "사업계획서 자동생성 프롬프트 v2", href: m("smart-attendance-ai", "business-plan-prompt-v2.pdf"), note: "PDF · 6쪽" },
+      { kind: "video", label: "서비스 소개 영상", href: "https://www.youtube.com/watch?v=7WYBdznUYEk", note: "YouTube · 1분 6초" },
       { kind: "video", label: "결석 보강 콘텐츠 모션 샘플", href: m("smart-attendance-ai", "video.mp4"), note: "MP4" },
       { kind: "link", label: "1차 프로젝트: 훈련생 중도탈락 조기 감지", href: "/projects/smhrd-dropout-guard", note: "문제를 처음 발견한 프로젝트" },
     ],
@@ -468,6 +469,7 @@ export const teamProjects: TeamProject[] = [
     resources: [
       { kind: "pdf", label: "최종 발표자료 · AI 재고실사 검증", href: m("in2us-inventory-check", "IN2US_final_presentation.pdf"), note: "PDF · 26쪽 · 팀원 이름 가림" },
       { kind: "video", label: "시연 영상 · 숫자의 이동", href: m("in2us-inventory-check", "video.mp4"), note: "MP4 · 약 2분" },
+      { kind: "link", label: "공모전 출품 영상 · 숫자의 이동", href: "/works/journey-of-numbers", note: "2분 49초 · 모션그래픽" },
     ],
     privacyNote:
       "기업 연계 프로젝트라 실제 재고 · 거래 정보는 쓰지 않았고, 화면의 품목 · 수량 · 계정(김현장, 박관리 등)은 모두 시연용 가상 데이터입니다. 캡처 속 메신저 ID와 발표자료의 팀원 이름은 가렸습니다.",
