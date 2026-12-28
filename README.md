@@ -72,7 +72,7 @@ public/media/
   slug: "my-new-project",            // URL: /works/my-new-project
   title: "프로젝트 제목",
   summary: "카드·상세 상단 한 줄 소개",
-  category: "YouTube",               // Commercial | YouTube | Education | Motion | AI & 3D
+  category: "YouTube",               // Commercial | Contest | YouTube | Education | Motion | AI & 3D
   year: 2026,
   client: "클라이언트명",
   role: "기획 · 촬영 · 편집",

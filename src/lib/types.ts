@@ -1,9 +1,10 @@
-export const CATEGORIES = ["Commercial", "YouTube", "Education", "Motion", "AI & 3D"] as const;
+export const CATEGORIES = ["Commercial", "Contest", "YouTube", "Education", "Motion", "AI & 3D"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 /** 화면에 보이는 한글 분류명 */
 export const CATEGORY_LABEL: Record<Category, string> = {
   Commercial: "광고 · 기업",
+  Contest: "공모전",
   YouTube: "유튜브",
   Education: "교육",
   Motion: "모션",

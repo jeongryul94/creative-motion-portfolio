@@ -24,7 +24,7 @@ export const site = {
     emailIsSample: false,
     links: [
       { label: "GitHub", href: process.env.NEXT_PUBLIC_GITHUB_URL ?? "https://github.com/jeongryul94" },
-      { label: "YouTube", href: process.env.NEXT_PUBLIC_YOUTUBE_URL ?? "" },
+      { label: "YouTube", href: process.env.NEXT_PUBLIC_YOUTUBE_URL || "https://www.youtube.com/@jellyyyyyye" },
       { label: "Instagram", href: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "" },
     ],
   },
